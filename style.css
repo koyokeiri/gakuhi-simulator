@@ -126,7 +126,7 @@ button {
   border-radius: 3px;
 }
 
-/* 重ねる */
+/* 更新ボタン　矢印 */
 .parent{
   position: relative;
 }
@@ -145,4 +145,28 @@ button {
   position: absolute;
   top: 59.5%;
   left: 5.8%;
+}
+
+/* 印刷ボタン */
+#printBtn{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+
+  width: 120px;
+  padding: 12px;
+
+  background-color: #0D347E;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+#printBtn:hover{
+  background-color: #1950b5;
 }
