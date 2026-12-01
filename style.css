@@ -1,226 +1,702 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: "Yu Gothic", sans-serif;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   background: #f5f5f5;
+  color: #494949;
 }
 
 .header {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
 }
+
 .header img {
   width: 100%;
   display: block;
 }
 
 .container {
-  max-width: 600px;
-  margin: 0 auto;
-  background: white;
-  padding: 20px;
+  max-width: 680px;
+  margin: 0 auto 60px auto;
+  background: #ffffff;
+  padding: 24px 28px 36px 28px;
   font-weight: bold;
 }
 
+.orange-text {
+  color: #F17B05 !important;
+}
+
+.red-text {
+  color: #C00000 !important;
+}
+
+.green-text {
+  color: #0B7A3E !important;
+}
+
+/* タイトル */
 h2 {
   text-align: center;
   color: #1C1A1A;
+  margin: 4px 0 0 0;
+  font-size: 25px;
+  letter-spacing: 0.04em;
 }
 
-.reduction{
+.caution {
+  text-align: center;
+  color: #C00000;
+  margin: 4px 0 24px 0;
+  font-size: 13px;
+}
+
+.annual {
+  color: #333333;
+  font-size: 18px;
+  margin: 0 0 12px 0;
+}
+
+/* 第1回目学費 ＋ 右側オレンジカード */
+.fee-top-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.fee-top-left {
+  flex: 1.15;
+}
+
+.fee-top-right {
+  flex: 0.85;
+  margin-top: -12px;
+}
+
+.fee-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.orange-sq {
   color: #F17B05;
+  font-size: 14px;
+}
+
+.small-tag {
+  font-size: 12px;
+}
+
+.breakdown-grid-1 {
+  display: flex;
+  gap: 14px;
+  padding-left: 22px;
+  font-size: 12px;
+  color: #494949;
+  line-height: 1.8;
+}
+
+.bd-items {
+  flex: 1;
+}
+
+/* うち一部入金額・延納額の横並びフォーム */
+.partial-form-rows {
+  margin-top: 8px;
+  padding-left: 22px;
+}
+
+.p-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.p-label-wrap {
+  width: 112px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p-label-wrap label {
+  margin: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.p-label-wrap input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #777777;
+  cursor: pointer;
+}
+
+.deferred-label {
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+
+.colon {
+  margin: 0 8px;
+  color: #494949;
+}
+
+.p-row input[type="text"] {
+  width: 130px;
+  padding: 6px 8px;
+  margin: 0;
+  border: 1px solid #D0D0D0;
+  border-radius: 2px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.p-row input[readonly],
+.p-row input:disabled {
+  background: #ffffff;
+  color: #494949;
+}
+
+/* 右側オレンジカード（入学前にご準備いただく自己資金額） */
+.prep-box {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #FEF5EC;
+}
+
+.prep-box-header {
+  background-color: #F17B05;
+  color: #ffffff;
+  text-align: center;
+  font-size: 14px;
+  padding: 9px 6px;
+}
+
+.prep-box-body {
+  padding: 14px 14px 12px 14px;
+  text-align: center;
+}
+
+.prep-sub {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+}
+
+.prep-price {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+}
+
+.prep-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  font-size: 10px;
+  color: #494949;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* 第2回目学費ブロック */
+.fee-second-block {
+  margin-top: 22px;
+}
+
+.bd-label-2 {
+  padding-left: 22px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.breakdown-three-col {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-left: 30px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.col-bottom-align {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* 奨学金入力エリア */
+.form-section {
+  margin-top: 32px;
 }
 
 label {
   display: block;
-  margin-top: 8px;
+  margin-top: 10px;
   color: #494949;
+  font-size: 13px;
 }
 
-input, select {
+input[type="text"], select {
   width: 100%;
-  padding: 8px;
+  padding: 9px 10px;
   margin-top: 4px;
   border: 1px solid #DAD8D8;
   border-radius: 3px;
   color: #494949;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: inherit;
 }
 
-select{
-  background-color: #F1EFEF;
+input[readonly] {
+  background-color: #ffffff;
 }
 
-.calculation-top{
-  font-size: 11px;
+select {
+  background-color: #EFEFEF;
+  cursor: pointer;
 }
 
-.calculation{
-  font-size: 11px;
-  margin-top: 10px;
+/* 奨学金入力（左）＋ 奨学金給付・貸与合計（右） */
+.scholarship-split {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  margin-top: 18px;
 }
 
-/* 横並び */
+.scholarship-left {
+  flex: 1.1;
+}
+
+.scholarship-right {
+  flex: 0.9;
+}
+
+.sum-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #FEF5EC;
+}
+
+.sum-card-header {
+  background-color: #F17B05;
+  color: #ffffff;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 6px;
+}
+
+.sum-card-body {
+  padding: 6px 14px 12px 14px;
+}
+
+.sum-block {
+  padding: 10px 0;
+}
+
+.border-top-orange {
+  border-top: 1px solid #F6B26B;
+}
+
+.sum-title {
+  font-size: 13px;
+  text-align: left;
+}
+
+.mini-span {
+  font-size: 10px;
+}
+
+.sum-amount {
+  font-size: 21px;
+  text-align: center;
+  margin-top: 6px;
+}
+
 .inline-group {
   display: flex;
-  gap: 10px;
+  gap: 24px;
+  margin-top: 18px;
 }
+
 .inline-group div {
   flex: 1;
 }
 
-.result-row{
-  display: flex;
+/* 計算結果 大枠オレンジフレーム */
+.calc-outer-frame {
+  margin-top: 32px;
+  background-color: #F17B05;
+  border-radius: 12px;
+  padding: 0 14px 14px 14px;
 }
 
-.row{
+.calc-outer-header {
+  color: #ffffff;
+  text-align: center;
+  font-size: 16px;
+  padding: 12px 0;
+}
+
+.calc-inner-cream {
+  background-color: #FEF5EC;
+  padding: 20px 22px 22px 22px;
+}
+
+/* 1年次エリア */
+.y1-section {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.y1-left {
+  flex: 0.9;
+  padding-left: 16px;
+}
+
+.y1-badge {
+  display: inline-block;
+  background-color: #F17B05;
+  color: #ffffff;
+  font-size: 13px;
+  padding: 5px 28px;
+  margin-bottom: 14px;
+}
+
+.y1-item {
+  margin-bottom: 12px;
+}
+
+.y1-item.muted {
+  opacity: 0.55;
+}
+
+.y1-label {
+  font-size: 11px;
   color: #494949;
 }
 
-.left{
-  flex: 1;
+.y1-val {
+  font-size: 19px;
+  color: #494949;
+  margin-top: 1px;
 }
 
-.right{
-  flex: 1;
-  line-height: 1.6;
+.y1-right {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* 余白 */
-.spacer {
-  height: 40px;
-}
-
-.red { color: red; }
-.green { color: green; }
-
-.box-orange
-{
-height: 40px;
-background-color: #F17B05;
-border-radius: 5px 5px 0 0;
-}
-
-h3{
-  padding-top: 8px;
-  font-size: 17px;
-  color: #fff;
-  width: 100%;
+.white-outline-card {
+  background-color: #ffffff;
+  border: 1px solid #F17B05;
+  border-radius: 5px;
+  overflow: hidden;
   text-align: center;
 }
 
-.result {
-  background-color: #FEF5F0;
-  padding: 20px 20px 20px 40px;
-  margin-bottom: 10px;
-  border-radius: 0 0 5px 5px;
+.w-card-title {
+  font-size: 12px;
+  color: #333333;
+  padding: 6px 8px;
+  border-bottom: 3px solid #F17B05;
 }
 
-/* ボタン */
-button {
-  margin-top: 30px;
-  width: 100%;
-  padding: 10px;
-  font-size: 16px;
+.w-card-body {
+  padding: 10px 10px 8px 10px;
+}
+
+.w-card-price {
+  font-size: 21px;
+}
+
+.w-card-sub {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.w-card-note {
+  font-size: 10px;
+  color: #494949;
+  margin-top: 4px;
+}
+
+/* 次年度以降の学費バー */
+.next-orange-bar {
+  background-color: #F17B05;
   color: #ffffff;
-  font-weight: bold;
-  background-color: #595959;
-  border-radius: 3px;
+  text-align: center;
+  font-size: 13px;
+  padding: 5px 0;
+  margin-top: 22px;
 }
 
-/* 更新ボタン　矢印 */
-.parent{
+.next-caution {
+  text-align: center;
+  color: #C00000;
+  font-size: 10px;
+  margin: 6px 0 10px 0;
+}
+
+.next-white-card {
+  background-color: #ffffff;
+  padding: 16px 20px 20px 20px;
+}
+
+.dept-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dept-select-row label {
+  margin: 0;
+  font-size: 12px;
+}
+
+.dept-select-row select {
+  width: auto;
+  min-width: 230px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* 次年度テーブル（枠線なし・行区切り線のみ） */
+.next-clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.next-clean-table th {
+  padding: 6px 4px 12px 4px;
+  text-align: center;
+}
+
+.col-head-blank {
+  width: 34%;
+}
+
+.year-pill {
+  display: inline-block;
+  background-color: #F17B05;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 4px 18px;
+}
+
+.next-clean-table td {
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.next-clean-table td.row-title {
+  text-align: left;
+  padding-left: 14px;
+  font-size: 11px;
+  color: #494949;
+}
+
+.val-cell {
+  font-size: 14px;
+  color: #494949;
+}
+
+.summary-divider-row td {
+  border-top: 1px solid #999999;
+  padding-top: 14px;
+}
+
+.judge-tag {
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.judge-amount {
+  font-size: 14px;
+}
+
+/* スロットアニメーション用スタイル */
+.slot-window {
+  display: inline-block;
+  height: 1.15em;
+  line-height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.slot-reel {
+  display: inline-flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.slot-digit {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+}
+
+/* 下部注意書き・リセットボタン */
+.bottom-caution {
+  text-align: center;
+  color: #C00000;
+  font-size: 13px;
+  margin: 26px 0 22px 0;
+}
+
+.parent {
   position: relative;
 }
 
-.back{
-  position: absolute;
-  top: 53.5%;
-  left: 5%;
-  width: 27px;
-  height: 27px;
-  border-radius: 13px;
-  background-color: #fff;
+#resetBtn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: bold;
+  background-color: #55585C;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
 }
 
-.front{
+#resetBtn:hover {
+  background-color: #43464A;
+}
+
+.back {
   position: absolute;
-  top: 59.5%;
-  left: 5.8%;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.front {
+  position: absolute;
+  top: 50%;
+  left: 29px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
 }
 
 /* 印刷ボタン */
-#printBtn{
+#printBtn {
   position: fixed;
   right: 20px;
   bottom: 20px;
-
-  width: 120px;
+  width: 110px;
   padding: 12px;
-
   background-color: #0D347E;
-  color: white;
-
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
   border: none;
   border-radius: 8px;
-
   cursor: pointer;
-
-  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  z-index: 100;
 }
 
-#printBtn:hover{
+#printBtn:hover {
   background-color: #1950b5;
 }
 
+/* スマホ対応（600px以下） */
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 14px 28px 14px;
+  }
+  .fee-top-row,
+  .breakdown-three-col,
+  .scholarship-split,
+  .y1-section,
+  .inline-group {
+    flex-direction: column;
+  }
+  .fee-top-right {
+    margin-top: 12px;
+    width: 100%;
+  }
+  .scholarship-right,
+  .y1-left,
+  .y1-right {
+    width: 100%;
+    padding-left: 0;
+  }
+  .next-white-card {
+    padding: 12px 8px;
+  }
+  .year-pill {
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+  .val-cell {
+    font-size: 12px;
+  }
+}
+
+/* 印刷用スタイル */
 @media print {
-
-  *{
-  -webkit-print-color-adjust: exact !important;
-print-color-adjust: exact !important;
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
- button,
- #printBtn,
- #resetBtn{
-   display:none !important;
+  button,
+  #printBtn,
+  #resetBtn {
+    display: none !important;
   }
 
- body{
-  background:#fff;
-  zoom:85%;
- }
-
- .header img{
-  width:100%;
-  max-height:100px;
-  object-fit:cover;
- }
-
-  .box-orange{
-   background-color:#F17B05 !impor*ant;
-    color:#fff !important;
-  *
-
-  .result
-  .result-row,
-  .inline-group{
-  page-break-inside:avoid;
-  break-inside:avoid;
-  background-color:*FEF5F0 !important;
+  body {
+    background: #ffffff;
+    zoom: 75%;
   }
 
-  .*ontainer{
-    page-break-inside:av*id;
-    break-inside:avoid;
+  .header {
+    max-width: 100%;
   }
 
-  .container{
+  .header img {
+    width: 100%;
+    max-height: 90px;
+    object-fit: cover;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 16px;
+  }
+
+  .fee-top-row,
+  .scholarship-split,
+  .calc-outer-frame {
     page-break-inside: avoid;
     break-inside: avoid;
-    width:100%;
-    max-width:100%;
-    margin:0;
-    padding:10px
   }
-
-  }
-}*
+}
