@@ -468,6 +468,7 @@ select {
 .dept-select-row label {
   margin: 0;
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .dept-select-row select {
@@ -475,6 +476,7 @@ select {
   min-width: 230px;
   padding: 6px 10px;
   font-size: 12px;
+  margin-top: 0;
 }
 
 /* 次年度テーブル（枠線なし・行区切り線のみ） */
@@ -499,6 +501,7 @@ select {
   color: #ffffff;
   font-size: 12px;
   padding: 4px 18px;
+  white-space: nowrap;
 }
 
 .next-clean-table td {
@@ -526,6 +529,7 @@ select {
 .judge-tag {
   font-size: 10px;
   margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .judge-amount {
@@ -627,34 +631,143 @@ select {
 /* スマホ対応（600px以下） */
 @media (max-width: 600px) {
   .container {
-    padding: 18px 14px 28px 14px;
+    padding: 18px 14px 70px 14px;
   }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .annual {
+    font-size: 16px;
+  }
+
+  /* 縦並びにした際の子要素を左揃え・全幅に統一 */
   .fee-top-row,
   .breakdown-three-col,
   .scholarship-split,
   .y1-section,
   .inline-group {
     flex-direction: column;
+    align-items: stretch;
   }
-  .fee-top-right {
-    margin-top: 12px;
-    width: 100%;
-  }
+
+  .fee-top-left,
+  .fee-top-right,
+  .scholarship-left,
   .scholarship-right,
   .y1-left,
-  .y1-right {
+  .y1-right,
+  .inline-group div {
     width: 100%;
     padding-left: 0;
   }
-  .next-white-card {
-    padding: 12px 8px;
+
+  .fee-top-right {
+    margin-top: 14px;
   }
+
+  .breakdown-three-col {
+    padding-left: 22px;
+    gap: 2px;
+  }
+
+  /* 奨学金入力と集計ボックスの間隔調整 */
+  .scholarship-split {
+    gap: 18px;
+  }
+
+  .sum-card {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .sum-amount {
+    font-size: 19px;
+  }
+
+  .inline-group {
+    gap: 8px;
+  }
+
+  /* 計算結果枠のスマホ余白調整 */
+  .calc-outer-frame {
+    padding: 0 8px 8px 8px;
+    border-radius: 10px;
+  }
+
+  .calc-inner-cream {
+    padding: 14px 10px 16px 10px;
+  }
+
+  /* 学科選択プルダウンを1行に収める */
+  .dept-select-row {
+    gap: 6px;
+  }
+
+  .dept-select-row select {
+    min-width: 0;
+    flex: 1;
+    max-width: 220px;
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  /* 次年度テーブルの縦書き折り返し防止 */
+  .next-white-card {
+    padding: 12px 6px 14px 6px;
+  }
+
+  .next-clean-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .col-head-blank {
+    width: 35%;
+  }
+
+  .next-clean-table th {
+    padding: 4px 2px 10px 2px;
+  }
+
   .year-pill {
-    padding: 3px 10px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  .next-clean-table td {
+    padding: 8px 2px;
+    word-break: keep-all;
+  }
+
+  .next-clean-table td.row-title {
+    padding-left: 4px;
+    font-size: 10px;
+    line-height: 1.35;
+    word-break: normal;
+  }
+
+  .val-cell {
     font-size: 11px;
   }
-  .val-cell {
-    font-size: 12px;
+
+  .judge-tag {
+    font-size: 9px;
+  }
+
+  .judge-amount {
+    font-size: 11px;
+  }
+
+  /* 印刷ボタンをコンパクトに */
+  #printBtn {
+    right: 12px;
+    bottom: 12px;
+    width: 78px;
+    padding: 9px;
+    font-size: 13px;
   }
 }
 
