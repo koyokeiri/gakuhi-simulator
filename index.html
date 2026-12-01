@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学費分納シミュレーター</title>
-
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,142 +15,379 @@
 
 <div class="container">
 
-<h2>学費分納シミュレーター</h2>
+  <h2>学費分納シミュレーター</h2>
+  <p class="caution">※&nbsp;&nbsp;あくまで現時点での試算です&nbsp;&nbsp;※</p>
 
-<label>学費</label>
-<input id="tuition" value="￥1,190,000">
+  <p class="annual">1年次学費総額(概算)：<span class="orange-text">¥1,940,000</span></p>
 
-<label>給付型奨学金（区分）</label>
-<select id="category"></select>
-
-<label class="reduction
-">減免額</label>
-<input id="reduction">
-
-<div class="spacer"></div>
-
-<label>給付型奨学金（月額）</label>
-<input id="s1">
-
-<label>貸与型：第一種奨学金（月額）</label>
-<input id="s2_auto">
-<select id="s2_select" style="display:none;">
-</select>
-
-
-<label>貸与型：第二種奨学金（月額）</label>
-<select id="s3"></select>
-
-<label>貸与型：入学時特別増額奨学金</label>
-<select id="s4"></select>
-
-<div class="inline-group">
-  <div>
-    <label>◆ 通学形態</label>
-    <select id="commute">
-      <option value="home">自宅</option>
-      <option value="away">自宅外</option>
-    </select>
-  </div>
-
-  <div>
-    <label>◆ 保証制度</label>
-    <select id="guarantee">
-      <option value="normal">人的保証</option>
-      <option value="org">機関保証</option>
-    </select>
-  </div>
-</div>
-
-<div class="spacer"></div>
-
-<div class="box-orange">
-<h3>計算結果</h3>
-</div>
-<div id="result" class="result"></div>
-<div id="extra" class="extra"></div>
-
-<div class="parent">
-    <button id="resetBtn">リセット
-      <div class="back">
+  <!-- 第1回目学費 ＋ 右側オレンジカード -->
+  <div class="fee-top-row">
+    <div class="fee-top-left">
+      <div class="fee-title-row">
+        <span class="orange-sq">■</span>
+        <span class="orange-text">第1回目学費：¥1,340,000</span>
       </div>
+
+      <div class="breakdown-grid-1">
+        <div class="bd-label">（内訳）</div>
+        <div class="bd-items">
+          <div>入学金：¥150,000</div>
+          <div>授業料・施設維持費：¥1,190,000</div>
+        </div>
+      </div>
+
+      <div class="partial-form-rows">
+        <div class="p-row">
+          <div class="p-label-wrap">
+            <input type="checkbox" id="partialCheck">
+            <label for="partialCheck">うち一部入金額</label>
+          </div>
+          <span class="colon">：</span>
+          <input type="text" id="partialInput" value="￥0" disabled>
+        </div>
+
+        <div class="p-row">
+          <div class="p-label-wrap deferred-label">
+            <span>延納額</span>
+          </div>
+          <span class="colon">：</span>
+          <input type="text" id="deferredAmount" value="￥1,190,000" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="fee-top-right">
+      <div class="prep-box">
+        <div class="prep-box-header">入学前にご準備いただく自己資金額</div>
+        <div class="prep-box-body">
+          <p class="prep-sub orange-text">入学金・第2回目学費</p>
+          <p class="prep-price orange-text">約&nbsp;&nbsp;<span id="prepTotal" data-slot="prepTotal">¥750,000</span></p>
+          <p class="prep-note">
+            <span>※</span>
+            <span>授業料・施設維持費はご入学後の12月末までに分納していただくことが可能です</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第2回目学費（3列内訳） -->
+  <div class="fee-second-block">
+    <div class="fee-title-row">
+      <span class="orange-sq">■</span>
+      <span class="orange-text">第2回目学費：¥600,000</span>
+      <span class="red-text small-tag">（概算）</span>
+    </div>
+    <div class="bd-label-2">（内訳）</div>
+    <div class="breakdown-three-col">
+      <div>
+        <div>▪ 教本・教材費：¥90,000〜¥200,000</div>
+        <div>▪ キャリア教育振興費：¥65,800</div>
+      </div>
+      <div>
+        <div>▪ 健康管理費：¥22,000〜¥23,980</div>
+        <div>▪ 海外研修積立金：¥100,000</div>
+      </div>
+      <div class="col-bottom-align">
+        <div>▪ 総合演習費：¥280,000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 奨学金入力エリア -->
+  <div class="form-section">
+    <label>給付型奨学金（区分）</label>
+    <select id="category"></select>
+
+    <label class="orange-text">減免額</label>
+    <input type="text" id="reduction" readonly>
+
+    <!-- 奨学金入力（左）＋ 奨学金給付・貸与合計（右） -->
+    <div class="scholarship-split">
+      <div class="scholarship-left">
+        <label>給付型奨学金（月額）</label>
+        <input type="text" id="s1" readonly>
+
+        <label>貸与型：第一種奨学金（月額）</label>
+        <input type="text" id="s2_auto" readonly>
+        <select id="s2_select" style="display:none;"></select>
+
+        <label>貸与型：第二種奨学金（月額）</label>
+        <select id="s3"></select>
+
+        <label>貸与型：入学時特別増額奨学金</label>
+        <select id="s4"></select>
+      </div>
+
+      <div class="scholarship-right">
+        <div class="sum-card">
+          <div class="sum-card-header">奨学金給付・貸与合計</div>
+          <div class="sum-card-body">
+            <div class="sum-block">
+              <div class="sum-title orange-text">月額</div>
+              <div class="sum-amount orange-text" id="sumMonthly" data-slot="sumMonthly">¥0</div>
+            </div>
+            <div class="sum-block border-top-orange">
+              <div class="sum-title orange-text">学費完納まで<span class="mini-span">（2027年4月〜12月）</span></div>
+              <div class="sum-amount orange-text" id="sumTotal9" data-slot="sumTotal9">¥0</div>
+            </div>
+            <div class="sum-block border-top-orange">
+              <div class="sum-title orange-text">年間<span class="mini-span">（2027年4月〜2028年3月）</span></div>
+              <div class="sum-amount orange-text" id="sumYearly" data-slot="sumYearly">¥0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-group">
+      <div>
+        <label>◆ 通学形態</label>
+        <select id="commute">
+          <option value="home">自宅</option>
+          <option value="away">自宅外</option>
+        </select>
+      </div>
+
+      <div>
+        <label>◆ 保証制度</label>
+        <select id="guarantee">
+          <option value="normal">人的保証</option>
+          <option value="org">機関保証</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 計算結果（1年次 ＋ 次年度以降の学費 統合オレンジ枠） -->
+  <div class="calc-outer-frame">
+    <div class="calc-outer-header">計算結果</div>
+
+    <div class="calc-inner-cream">
+      <!-- 1年次セクション -->
+      <div id="result"></div>
+
+      <!-- 次年度以降の学費バー -->
+      <div class="next-orange-bar">次年度以降の学費</div>
+      <p class="next-caution">※&nbsp;&nbsp;1年次の採用条件が継続されていた場合の試算ですので大きく変わる可能性がございます&nbsp;&nbsp;※</p>
+
+      <!-- 白背景テーブルエリア -->
+      <div class="next-white-card">
+        <div class="dept-select-row">
+          <label for="department">学科選択：</label>
+          <select id="department">
+            <option value="creator">音楽クリエーター科（3年制）</option>
+            <option value="tech">音楽テクノロジー科（4年制）</option>
+          </select>
+        </div>
+
+        <div id="nextYearsTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="bottom-caution">※&nbsp;&nbsp;あくまで現時点での試算です&nbsp;&nbsp;※</p>
+
+  <!-- リセットボタン -->
+  <div class="parent">
+    <button id="resetBtn" type="button">リセット
+      <div class="back"></div>
       <div class="front">
-        <img src="reset btn.png" alt="更新ボタン" width="17px" height="17px">
+        <img src="reset btn.png" alt="更新ボタン" width="17" height="17">
       </div>
     </button>
+  </div>
+
 </div>
 
-<div>
-  <button id="printBtn">印刷</button>
-</div>
+<!-- 印刷ボタン -->
+<button id="printBtn" type="button">印刷</button>
 
 <script>
+// ===== スロットアニメーション制御 =====
+const prevSlotTexts = {};
 
-// ===== データ =====
+function renderSlotText(el, newText, forceAnimate = false) {
+  if (!el) return;
+  const key = el.dataset.slot;
+  const oldText = key ? prevSlotTexts[key] : null;
+
+  if (key) {
+    prevSlotTexts[key] = newText;
+  }
+
+  // 初回表示または値が変わっていない場合はそのまま表示
+  if (!forceAnimate && (oldText === undefined || oldText === newText)) {
+    el.textContent = newText;
+    return;
+  }
+
+  // 文字を1文字ずつ分解して、数字部分だけスロットドラムを生成
+  el.innerHTML = "";
+  const chars = Array.from(newText);
+  let digitIndex = 0;
+
+  chars.forEach((ch) => {
+    if (/[0-9]/.test(ch)) {
+      const targetDigit = Number(ch);
+      const windowSpan = document.createElement("span");
+      windowSpan.className = "slot-window";
+
+      const reelSpan = document.createElement("span");
+      reelSpan.className = "slot-reel";
+
+      const startDigit = Math.floor(Math.random() * 10);
+      const totalSteps = 12;
+      let reelHtml = "";
+
+      for (let step = 0; step <= totalSteps; step++) {
+        const d = (step === totalSteps)
+          ? targetDigit
+          : (startDigit + step) % 10;
+        reelHtml += `<span class="slot-digit">${d}</span>`;
+      }
+
+      reelSpan.innerHTML = reelHtml;
+      windowSpan.appendChild(reelSpan);
+      el.appendChild(windowSpan);
+
+      const delay = digitIndex * 45;
+      digitIndex++;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          reelSpan.style.transition = `transform ${0.45 + delay / 1000}s cubic-bezier(0.15, 0.88, 0.25, 1)`;
+          reelSpan.style.transform = `translateY(-${totalSteps * 1.15}em)`;
+        });
+      });
+
+      setTimeout(() => {
+        if (el.dataset.slot && prevSlotTexts[el.dataset.slot] === newText) {
+          el.textContent = newText;
+        }
+      }, 600 + delay);
+
+    } else {
+      const staticSpan = document.createElement("span");
+      staticSpan.textContent = ch;
+      el.appendChild(staticSpan);
+    }
+  });
+}
+
+// ===== 1年次データ =====
 const data = {
- "なし": { reduction:0 },
- "第Ⅰ区分": { reduction:740000 },
- "第Ⅱ区分": { reduction:493400 },
- "第Ⅲ区分": { reduction:246700 },
- "第Ⅳ区分（理工農）": { reduction:0 },
- "第Ⅰ区分（多子世帯）": { reduction:740000 },
- "第Ⅱ区分（多子世帯）": { reduction:740000 },
- "第Ⅲ区分（多子世帯）": { reduction:740000 },
- "第Ⅳ区分（多子世帯）": { reduction:740000 },
- "多子世帯": { reduction:740000 }
+  "なし": { reduction: 0 },
+  "第Ⅰ区分": { reduction: 740000 },
+  "第Ⅱ区分": { reduction: 493400 },
+  "第Ⅲ区分": { reduction: 246700 },
+  "第Ⅳ区分（理工農）": { reduction: 0 },
+  "第Ⅰ区分（多子世帯）": { reduction: 740000 },
+  "第Ⅱ区分（多子世帯）": { reduction: 740000 },
+  "第Ⅲ区分（多子世帯）": { reduction: 740000 },
+  "第Ⅳ区分（多子世帯）": { reduction: 740000 },
+  "多子世帯": { reduction: 740000 }
 };
 
-// 金額
+// 2年次以降の減免額（入学金減免分を除いた額）
+const reductionAfter2nd = {
+  "なし": 0,
+  "第Ⅰ区分": 590000,
+  "第Ⅱ区分": 393400,
+  "第Ⅲ区分": 196700,
+  "第Ⅳ区分（理工農）": 0,
+  "第Ⅰ区分（多子世帯）": 590000,
+  "第Ⅱ区分（多子世帯）": 590000,
+  "第Ⅲ区分（多子世帯）": 590000,
+  "第Ⅳ区分（多子世帯）": 590000,
+  "多子世帯": 590000
+};
+
+// 給付型奨学金（月額）
 const homeGrant = {
- "第Ⅰ区分":38300,"第Ⅱ区分":25600,"第Ⅲ区分":12800,
- "第Ⅳ区分（理工農）":0,
- "第Ⅰ区分（多子世帯）":38300,"第Ⅱ区分（多子世帯）":25600,
- "第Ⅲ区分（多子世帯）":12800,"第Ⅳ区分（多子世帯）":9600,
- "多子世帯":0,"なし":0
+  "第Ⅰ区分": 38300, "第Ⅱ区分": 25600, "第Ⅲ区分": 12800,
+  "第Ⅳ区分（理工農）": 0,
+  "第Ⅰ区分（多子世帯）": 38300, "第Ⅱ区分（多子世帯）": 25600,
+  "第Ⅲ区分（多子世帯）": 12800, "第Ⅳ区分（多子世帯）": 9600,
+  "多子世帯": 0, "なし": 0
 };
 
 const awayGrant = {
- "第Ⅰ区分":75800,"第Ⅱ区分":50600,"第Ⅲ区分":25300,
- "第Ⅳ区分（理工農）":0,
- "第Ⅰ区分（多子世帯）":75800,"第Ⅱ区分（多子世帯）":50600,
- "第Ⅲ区分（多子世帯）":25300,"第Ⅳ区分（多子世帯）":19000,
- "多子世帯":0,"なし":0
+  "第Ⅰ区分": 75800, "第Ⅱ区分": 50600, "第Ⅲ区分": 25300,
+  "第Ⅳ区分（理工農）": 0,
+  "第Ⅰ区分（多子世帯）": 75800, "第Ⅱ区分（多子世帯）": 50600,
+  "第Ⅲ区分（多子世帯）": 25300, "第Ⅳ区分（多子世帯）": 19000,
+  "多子世帯": 0, "なし": 0
 };
 
+// 第一種奨学金（区分連動・月額）
 const homeLoan1 = {
- "第Ⅲ区分":23800,"多子世帯":3800,"なし":0
+  "第Ⅲ区分": 23800, "多子世帯": 3800, "なし": 0
 };
 
 const awayLoan1 = {
- "第Ⅲ区分":18300,"多子世帯":10800,"なし":0
+  "第Ⅲ区分": 18300, "多子世帯": 10800, "なし": 0
 };
 
-function format(n){ return "￥"+Math.round(n).toLocaleString(); }
-function parse(v){ return Number(String(v).replace(/[￥,]/g,""))||0; }
+// 学科別年間学費
+const deptFees = {
+  creator: { y2: 1760000, y3: 1810000, y4: null },
+  tech:    { y2: 1760000, y3: 1760000, y4: 1810000 }
+};
 
-// 初期生成
-category.innerHTML ='<option value="">選択してください</option>';
+// DOM取得
+const partialCheck   = document.getElementById("partialCheck");
+const partialInput   = document.getElementById("partialInput");
+const deferredAmount = document.getElementById("deferredAmount");
+const prepTotal      = document.getElementById("prepTotal");
 
-Object.keys(data).forEach(k=>{
-  category.innerHTML+=`<option value="${k}">${k}</option>`;
+const category   = document.getElementById("category");
+const reduction  = document.getElementById("reduction");
+const s1         = document.getElementById("s1");
+const s2_auto    = document.getElementById("s2_auto");
+const s2_select  = document.getElementById("s2_select");
+const s3         = document.getElementById("s3");
+const s4         = document.getElementById("s4");
+const commute    = document.getElementById("commute");
+const guarantee  = document.getElementById("guarantee");
+
+const sumMonthly = document.getElementById("sumMonthly");
+const sumTotal9  = document.getElementById("sumTotal9");
+const sumYearly  = document.getElementById("sumYearly");
+
+const result     = document.getElementById("result");
+const department = document.getElementById("department");
+const nextYearsTable = document.getElementById("nextYearsTable");
+const resetBtn   = document.getElementById("resetBtn");
+
+function format(n) {
+  return "¥" + Math.round(n).toLocaleString();
+}
+function formatYenFull(n) {
+  return "￥" + Math.round(n).toLocaleString();
+}
+function parse(v) {
+  return Number(String(v).replace(/[￥¥,]/g, "")) || 0;
+}
+
+// 初期選択肢生成
+category.innerHTML = '<option value="">選択してください</option>';
+Object.keys(data).forEach(k => {
+  category.innerHTML += `<option value="${k}">${k}</option>`;
 });
 
-s3.innerHTML ='<option value="">選択してください</option>';
-for(let i=120000;i>=20000;i-=10000){
-  s3.innerHTML+=`<option value="${i}">${format(i)}</option>`;
+s3.innerHTML = '<option value="">選択してください</option>';
+for (let i = 120000; i >= 20000; i -= 10000) {
+  s3.innerHTML += `<option value="${i}">${formatYenFull(i)}</option>`;
 }
 
-s4.innerHTML ='<option value="">選択してください</option>';
-for(let i=500000;i>=100000;i-=100000){
-  s4.innerHTML+=`<option value="${i}">${format(i)}</option>`;
+s4.innerHTML = '<option value="">選択してください</option>';
+for (let i = 500000; i >= 100000; i -= 100000) {
+  s4.innerHTML += `<option value="${i}">${formatYenFull(i)}</option>`;
 }
 
-function createLoan1Select(){
-
-  s2_select.innerHTML = "";
-
-  if(commute.value === "home"){
-
+function createLoan1Select() {
+  if (commute.value === "home") {
     s2_select.innerHTML = `
       <option value="">選択してください</option>
       <option value="53000">￥53,000</option>
@@ -160,9 +396,7 @@ function createLoan1Select(){
       <option value="20000">￥20,000</option>
       <option value="0">￥0</option>
     `;
-
-  }else{
-
+  } else {
     s2_select.innerHTML = `
       <option value="">選択してください</option>
       <option value="60000">￥60,000</option>
@@ -172,39 +406,29 @@ function createLoan1Select(){
       <option value="20000">￥20,000</option>
       <option value="0">￥0</option>
     `;
-
   }
-
 }
 
-// 連動
-function applyCategory(){
+// 区分・通学形態連動
+function applyCategory() {
   const key = category.value || "なし";
   const type = commute.value;
-  
+
   createLoan1Select();
+  reduction.value = formatYenFull(data[key].reduction);
 
-  reduction.value = format(data[key].reduction);
-
-  // 給付型奨学金
-  if(type === "home"){
-    s1.value = format(homeGrant[key] || 0);
-
-    // 第一種奨学金（自動表示用）
-    s2_auto.value = format(homeLoan1[key] || 0);
-  }else{
-    s1.value = format(awayGrant[key] || 0);
-
-    // 第一種奨学金（自動表示用）
-    s2_auto.value = format(awayLoan1[key] || 0);
+  if (type === "home") {
+    s1.value = formatYenFull(homeGrant[key] || 0);
+    s2_auto.value = formatYenFull(homeLoan1[key] || 0);
+  } else {
+    s1.value = formatYenFull(awayGrant[key] || 0);
+    s2_auto.value = formatYenFull(awayLoan1[key] || 0);
   }
 
-  // 区分が「なし」のときだけプルダウン表示
-  if(key === "なし"){
+  if (key === "なし") {
     s2_auto.style.display = "none";
     s2_select.style.display = "block";
-
-  }else{
+  } else {
     s2_auto.style.display = "block";
     s2_select.style.display = "none";
   }
@@ -212,156 +436,266 @@ function applyCategory(){
   calculate();
 }
 
-category.addEventListener("change",applyCategory);
-commute.addEventListener("change",applyCategory);
-
-// 入力処理
-document.querySelectorAll("input").forEach(el=>{
-  el.addEventListener("input",e=>{
-    const n=parse(e.target.value);
-    e.target.value=n?format(n):"";
-    calculate();
-  });
-});
-document.querySelectorAll("select").forEach(el=>{
-  el.addEventListener("change",calculate);
-});
-
-// 計算
-function calculate(){
-
-  // ===== 入力取得 =====
-  const tuitionVal = parse(tuition.value);
-  const reductionVal = parse(reduction.value);
-
-  // ===== 1年次学費 =====
-  const firstYear = tuitionVal - reductionVal;
-
-  // ===== 奨学金取得 =====
-  let grant   = parse(s1.value);
-  let loan1;if(category.value === "なし"){
-    loan1 = Number(s2_select.value) || 0;}
-  else{
-    loan1 = parse(s2_auto.value);}
-  let loan2   = Number(s3.value) || 0;
-  let special = Number(s4.value) || 0;
-
-  // ===== 保証制度 =====
-  if(guarantee.value === "org"){
-    loan1  *= 0.95;
-    loan2  *= 0.95;
-    special *= 0.95;
-  }
-
-  // ===== 合計計算 =====
-  const monthly = grant + loan1 + loan2;
-
-  const yearly  = (grant * 12)
-                + (loan1 * 12)
-                + (loan2 * 12)
-                + special;
-
-  const total9  = (grant * 9)
-                + (loan1 * 9)
-                + (loan2 * 9)
-                + special;
-
-  // ===== 奨学金充当額 =====
-  const applied = Math.min(total9, firstYear);
-
-  // ===== 表示作成 =====
-  let html = `
-    <div class="result-row">
-
-      <!-- 左側 -->
-      <div class="left">
-        <div class="row"><div class="calculation-top">1年次学費</div>${format(firstYear)}</div>
-        <div class="row"><div class="calculation">奨学金充当額</div>${format(applied)}</div>
-  `;
-
-  // ===== 分岐表示 =====
-  if(firstYear > applied){
-
-    html += `
-        <div class="red"><div class="calculation">自己資金負担額</div>${format(firstYear - applied)}</div>
-    `;
-
+// チェックボックス連動（うち一部入金額）
+partialCheck.addEventListener("change", () => {
+  if (partialCheck.checked) {
+    partialInput.disabled = false;
+    partialInput.focus();
   } else {
-
-    html += `
-        <div class="green"><div class="calculation">お手元に残る奨学金</div>${format(yearly - applied)}</div>
-    `;
+    partialInput.disabled = true;
+    partialInput.value = "￥0";
   }
+  calculate();
+});
 
-  html += `
+partialInput.addEventListener("input", (e) => {
+  let n = parse(e.target.value);
+  if (n > 1190000) n = 1190000;
+  e.target.value = n ? formatYenFull(n) : "";
+  calculate();
+});
+
+partialInput.addEventListener("blur", (e) => {
+  const n = parse(e.target.value);
+  e.target.value = formatYenFull(n);
+});
+
+category.addEventListener("change", applyCategory);
+commute.addEventListener("change", applyCategory);
+[s2_select, s3, s4, guarantee, department].forEach(el => {
+  el.addEventListener("change", calculate);
+});
+
+// メイン計算処理
+function calculate() {
+  const key = category.value || "なし";
+
+  // 1. 第1回目学費・一部入金・延納額
+  const baseTuition1 = 1190000;
+  const partialVal = partialCheck.checked ? parse(partialInput.value) : 0;
+  const deferredVal = Math.max(0, baseTuition1 - partialVal);
+
+  deferredAmount.value = formatYenFull(deferredVal);
+  renderSlotText(prepTotal, format(750000 + partialVal));
+
+  // 2. 1年次学費残額
+  const reductionVal = parse(reduction.value);
+  const isReductionTarget = reductionVal > 0;
+  const firstYearRemain = Math.max(0, deferredVal - reductionVal);
+
+  // 3. 奨学金取得（月額）
+  const grant = parse(s1.value);
+  const loan1Raw = (category.value === "なし") ? (Number(s2_select.value) || 0) : parse(s2_auto.value);
+  const loan2Raw = Number(s3.value) || 0;
+  const specialRaw = Number(s4.value) || 0;
+
+  // 保証制度（機関保証は0.95掛け）
+  const rate = (guarantee.value === "org") ? 0.95 : 1.0;
+  const loan1 = loan1Raw * rate;
+  const loan2 = loan2Raw * rate;
+  const special = specialRaw * rate;
+
+  // 奨学金給付・貸与合計（スロット演出付き）
+  const monthly = grant + loan1 + loan2;
+  const total9  = (monthly * 9) + special;
+  const yearly  = (monthly * 12) + special;
+
+  renderSlotText(sumMonthly, format(monthly));
+  renderSlotText(sumTotal9, format(total9));
+  renderSlotText(sumYearly, format(yearly));
+
+  // 4. 1年次 充当・自己資金・手元残り
+  const applied = Math.min(total9, firstYearRemain);
+  const selfPay12 = Math.max(0, firstYearRemain - applied);
+  const selfPayMonthly = selfPay12 / 9;
+  const remain1 = Math.max(0, yearly - applied);
+
+  const reductionRemainBlock = isReductionTarget
+    ? `<div class="y1-item">
+         <div class="y1-label">減免後学費残額（対象者のみ）</div>
+         <div class="y1-val orange-text" data-slot="y1Remain"></div>
+       </div>`
+    : `<div class="y1-item muted">
+         <div class="y1-label">減免後学費残額（対象者のみ）</div>
+         <div class="y1-val">対象外</div>
+       </div>`;
+
+  result.innerHTML = `
+    <div class="y1-section">
+      <!-- 左側 -->
+      <div class="y1-left">
+        <div class="y1-badge">1年次</div>
+
+        <div class="y1-item">
+          <div class="y1-label">学費総額（概算）</div>
+          <div class="y1-val">${format(1940000)}</div>
+        </div>
+
+        ${reductionRemainBlock}
+
+        <div class="y1-item">
+          <div class="y1-label">学費残額への奨学金充当額</div>
+          <div class="y1-val orange-text" data-slot="y1Applied"></div>
+        </div>
       </div>
 
-      <!-- 右側 -->
-      <div class="right">
-        <div class="row"><div class="calculation-top">奨学金給付・貸与合計（12月まで）</div>${format(total9)}</div>
-        <div class="row"><div class="calculation">奨学金給付・貸与合計（月額）</div>${format(monthly)}</div>
-        <div class="row"><div class="calculation">奨学金給付・貸与合計（年間）</div>${format(yearly)}</div>
-      </div>
+      <!-- 右側（白枠カード2枚） -->
+      <div class="y1-right">
+        <div class="white-outline-card">
+          <div class="w-card-title">12月までに必要な自己資金額</div>
+          <div class="w-card-body">
+            <div class="w-card-price red-text" data-slot="y1SelfPay"></div>
+            <div class="w-card-sub red-text">月額：<span data-slot="y1SelfPayMonthly"></span></div>
+          </div>
+        </div>
 
+        <div class="white-outline-card">
+          <div class="w-card-title">お手元に残る奨学金</div>
+          <div class="w-card-body">
+            <div class="w-card-price green-text" data-slot="y1RemainScholarship"></div>
+            <div class="w-card-note">※&nbsp;&nbsp;次年度へ充当されることをお勧めいたします</div>
+          </div>
+        </div>
+      </div>
     </div>
   `;
 
-  // ===== 表示反映 =====
-  result.innerHTML = html;
+  // 1年次結果の各数値をスロット描画
+  if (isReductionTarget) {
+    renderSlotText(result.querySelector('[data-slot="y1Remain"]'), format(firstYearRemain));
+  } else {
+    delete prevSlotTexts["y1Remain"];
+  }
+  renderSlotText(result.querySelector('[data-slot="y1Applied"]'), format(applied));
+  renderSlotText(result.querySelector('[data-slot="y1SelfPay"]'), format(selfPay12));
+  renderSlotText(result.querySelector('[data-slot="y1SelfPayMonthly"]'), format(selfPayMonthly));
+  renderSlotText(result.querySelector('[data-slot="y1RemainScholarship"]'), format(remain1));
+
+  // 5. 次年度以降（2〜4年次）計算
+  renderNextYears(key, monthly, remain1);
 }
 
-// ===== リセット =====
+function renderNextYears(categoryKey, monthlyScholarship, firstYearRemain) {
+  const dept = deptFees[department.value];
+  const red2ndPlus = reductionAfter2nd[categoryKey] || 0;
+  const scholarship9Months = monthlyScholarship * 9;
+
+  const years = [
+    { id: "y2", label: "2年次", fee: dept.y2 },
+    { id: "y3", label: "3年次", fee: dept.y3 },
+    { id: "y4", label: "4年次", fee: dept.y4 }
+  ];
+
+  let prevCarryOver = firstYearRemain;
+
+  const colsData = years.map(y => {
+    if (y.fee === null) {
+      return { id: y.id, label: y.label, active: false };
+    }
+
+    const afterReduction = Math.max(0, y.fee - red2ndPlus);
+    const carryOver = prevCarryOver;
+    const currentApplied = scholarship9Months;
+    const balance = (carryOver + currentApplied) - afterReduction;
+
+    prevCarryOver = Math.max(0, balance);
+
+    return {
+      id: y.id,
+      label: y.label,
+      active: true,
+      fee: format(y.fee),
+      afterReduction: format(afterReduction),
+      carryOver: format(carryOver),
+      currentApplied: format(currentApplied),
+      balance: balance
+    };
+  });
+
+  let html = `
+    <table class="next-clean-table">
+      <thead>
+        <tr>
+          <th class="col-head-blank"></th>
+          ${colsData.map(c => `<th><span class="year-pill">${c.label}</span></th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-title">年間学費</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.fee : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">減免後学費残額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.afterReduction : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">前年度奨学金繰越額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.carryOver : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">今年度奨学金充当額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.currentApplied : "ー"}</td>`).join("")}
+        </tr>
+        <tr class="summary-divider-row">
+          <td class="row-title">自己資金orお手元に残る</td>
+          ${colsData.map(c => {
+            if (!c.active) return `<td class="val-cell">ー</td>`;
+            if (c.balance >= 0) {
+              return `<td class="val-cell">
+                <div class="judge-tag green-text">お手元に残る奨学金</div>
+                <div class="judge-amount green-text" data-slot="bal_${c.id}"></div>
+              </td>`;
+            } else {
+              return `<td class="val-cell">
+                <div class="judge-tag red-text">自己資金</div>
+                <div class="judge-amount red-text" data-slot="bal_${c.id}"></div>
+              </td>`;
+            }
+          }).join("")}
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  nextYearsTable.innerHTML = html;
+
+  // 2〜4年次の過不足金額もスロット描画
+  colsData.forEach(c => {
+    const slotEl = nextYearsTable.querySelector(`[data-slot="bal_${c.id}"]`);
+    if (c.active && slotEl) {
+      renderSlotText(slotEl, format(Math.abs(c.balance)));
+    } else {
+      delete prevSlotTexts[`bal_${c.id}`];
+    }
+  });
+}
+
+// リセット処理
 resetBtn.addEventListener("click", () => {
+  partialCheck.checked = false;
+  partialInput.disabled = true;
+  partialInput.value = "￥0";
 
-  // 学費
-  tuition.value = "￥1,190,000";
-
-  // 区分
   category.value = "";
-
-  // 通学形態
   commute.value = "home";
-
-  // 保証制度
   guarantee.value = "normal";
-
-  // 第二種奨学金
   s3.value = "";
-
-  // 入学時特別増額奨学金
   s4.value = "";
+  department.value = "creator";
 
-  // 第一種プルダウン再生成
   createLoan1Select();
-
-  // 減免額
-  reduction.value = "￥0";
-
-  // 給付型奨学金
-  s1.value = "￥0";
-
-  // 第一種奨学金
-  s2_auto.value = "";
-
-  // 第一種奨学金（なし用）
   s2_select.value = "";
-
-  // 表示切り替え
-  s2_auto.style.display = "none";
-  s2_select.style.display = "block";
-
-  // 区分連動処理を再実行
   applyCategory();
-
 });
 
-//印刷
+// 印刷処理
 document.getElementById("printBtn").addEventListener("click", () => {
   window.print();
 });
 
+// 初期実行
 applyCategory();
-
 </script>
 </body>
 </html>
