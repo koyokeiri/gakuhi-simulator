@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学費分納シミュレーター</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -47,7 +47,7 @@
               <label for="partialCheck1">うち一部入金額</label>
             </div>
             <span class="colon">：</span>
-            <input type="text" id="partialInput1" value="￥0" disabled>
+            <input type="text" id="partialInput1" inputmode="numeric" pattern="[0-9]*" value="￥0" disabled>
           </div>
 
           <div class="p-row">
@@ -72,9 +72,9 @@
           <div class="bd-label-2">（内訳）</div>
           <ul class="breakdown-vertical-list">
             <li>▪ 教本・教材費：¥90,000〜¥200,000</li>
+            <li>▪ 海外研修積立金：¥100,000</li>
             <li>▪ 健康管理費：¥22,000〜¥23,980</li>
             <li>▪ キャリア教育振興費：¥65,800</li>
-            <li>▪ 海外研修積立金：¥100,000</li>
             <li>▪ 総合演習費：¥280,000</li>
           </ul>
 
@@ -86,7 +86,7 @@
                 <label for="partialCheck2">うち一部入金額</label>
               </div>
               <span class="colon">：</span>
-              <input type="text" id="partialInput2" value="￥0" disabled>
+              <input type="text" id="partialInput2" inputmode="numeric" pattern="[0-9]*" value="￥0" disabled>
             </div>
 
             <div class="p-row">
@@ -421,8 +421,66 @@ function formatYenFull(n) {
   return "￥" + Math.round(n).toLocaleString();
 }
 function parse(v) {
-  return Number(String(v).replace(/[￥¥,]/g, "")) || 0;
+  // 全角数字も半角数字に変換してから数値化
+  const half = String(v).replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
+  return Number(half.replace(/[^0-9]/g, "")) || 0;
 }
+
+// スマホ・iPadでの数値入力を快適にする共通セットアップ
+function setupNumericInput(checkbox, inputEl, maxAmount) {
+  checkbox.addEventListener("change", () => {
+    if (checkbox.checked) {
+      inputEl.disabled = false;
+      const currentVal = parse(inputEl.value);
+      inputEl.value = currentVal > 0 ? String(currentVal) : "";
+      inputEl.focus();
+    } else {
+      inputEl.disabled = true;
+      inputEl.value = "￥0";
+    }
+    calculate();
+  });
+
+  // フォーカス時は純粋な数字のみにして打ちやすくする
+  inputEl.addEventListener("focus", () => {
+    if (inputEl.disabled) return;
+    const n = parse(inputEl.value);
+    inputEl.value = n > 0 ? String(n) : "";
+  });
+
+  // 入力中は全角数字を半角数字にしつつ、カンマや￥を挟まない（カーソル飛び防止）
+  inputEl.addEventListener("input", () => {
+    const rawDigits = inputEl.value
+      .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+      .replace(/[^0-9]/g, "");
+
+    if (rawDigits === "") {
+      inputEl.value = "";
+      calculate();
+      return;
+    }
+
+    let n = Number(rawDigits);
+    if (n > maxAmount) {
+      n = maxAmount;
+      inputEl.value = String(n);
+    } else if (inputEl.value !== rawDigits) {
+      inputEl.value = rawDigits;
+    }
+    calculate();
+  });
+
+  // 入力完了（フォーカスが外れた時）に ￥〇〇,〇〇〇 形式に整形
+  inputEl.addEventListener("blur", () => {
+    if (inputEl.disabled) return;
+    const n = Math.min(maxAmount, parse(inputEl.value));
+    inputEl.value = formatYenFull(n);
+    calculate();
+  });
+}
+
+setupNumericInput(partialCheck1, partialInput1, 1190000);
+setupNumericInput(partialCheck2, partialInput2, 600000);
 
 // 初期選択肢生成
 category.innerHTML = '<option value="">選択してください</option>';
@@ -490,52 +548,6 @@ function applyCategory() {
   calculate();
 }
 
-// チェックボックス1連動（第1回目学費 うち一部入金額）
-partialCheck1.addEventListener("change", () => {
-  if (partialCheck1.checked) {
-    partialInput1.disabled = false;
-    partialInput1.focus();
-  } else {
-    partialInput1.disabled = true;
-    partialInput1.value = "￥0";
-  }
-  calculate();
-});
-
-partialInput1.addEventListener("input", (e) => {
-  let n = parse(e.target.value);
-  if (n > 1190000) n = 1190000;
-  e.target.value = n ? formatYenFull(n) : "";
-  calculate();
-});
-
-partialInput1.addEventListener("blur", (e) => {
-  e.target.value = formatYenFull(parse(e.target.value));
-});
-
-// チェックボックス2連動（第2回目学費 うち一部入金額）
-partialCheck2.addEventListener("change", () => {
-  if (partialCheck2.checked) {
-    partialInput2.disabled = false;
-    partialInput2.focus();
-  } else {
-    partialInput2.disabled = true;
-    partialInput2.value = "￥0";
-  }
-  calculate();
-});
-
-partialInput2.addEventListener("input", (e) => {
-  let n = parse(e.target.value);
-  if (n > 600000) n = 600000;
-  e.target.value = n ? formatYenFull(n) : "";
-  calculate();
-});
-
-partialInput2.addEventListener("blur", (e) => {
-  e.target.value = formatYenFull(parse(e.target.value));
-});
-
 category.addEventListener("change", applyCategory);
 commute.addEventListener("change", applyCategory);
 [s2_select, s3, s4, guarantee, department].forEach(el => {
@@ -546,28 +558,26 @@ commute.addEventListener("change", applyCategory);
 function calculate() {
   const key = category.value || "なし";
 
-  // 1. 第1回目学費・一部入金・延納額（¥1,190,000 - うち一部入金額）
+  // 1. 第1回目学費・一部入金・延納額
   const totalYear1 = 1940000;
   const entranceFee = 150000;
   const baseTuition1 = 1190000;
-  const partialVal1 = partialCheck1.checked ? parse(partialInput1.value) : 0;
+  const partialVal1 = partialCheck1.checked ? Math.min(baseTuition1, parse(partialInput1.value)) : 0;
   const deferredVal1 = Math.max(0, baseTuition1 - partialVal1);
   deferredAmount1.value = formatYenFull(deferredVal1);
 
   // 2. 第2回目学費・一部入金・延納額
-  // チェック時：手入力した「うち一部入金額」が入学前自己資金に加算され、¥600,000 - うち一部入金額 が延納・分納額になる
-  // 未チェック時：第2回目学費 ¥600,000 全額が入学前自己資金に含まれ、延納・分納額は ￥0
   const baseTuition2 = 600000;
   let paidBefore2 = baseTuition2;
   let deferredVal2 = 0;
 
   if (partialCheck2.checked) {
-    paidBefore2 = parse(partialInput2.value);
+    paidBefore2 = Math.min(baseTuition2, parse(partialInput2.value));
     deferredVal2 = Math.max(0, baseTuition2 - paidBefore2);
   }
   deferredAmount2.value = formatYenFull(deferredVal2);
 
-  // 3. 入学前にご準備いただく自己資金 と 学費残額（延納・分納額 ＝ 1年次学費総額 - 入学前にご準備いただく自己資金）
+  // 3. 入学前自己資金 と 学費残額（延納・分納額）
   const prepAmount = entranceFee + partialVal1 + paidBefore2;
   const totalDeferred = Math.max(0, totalYear1 - prepAmount);
 
@@ -691,111 +701,4 @@ function renderNextYears(categoryKey, monthlyScholarship, firstYearRemain) {
     }
 
     const afterReduction = Math.max(0, y.fee - red2ndPlus);
-    const carryOver = prevCarryOver;
-    const currentApplied = scholarship9Months;
-    const balance = (carryOver + currentApplied) - afterReduction;
-
-    prevCarryOver = Math.max(0, balance);
-
-    return {
-      id: y.id,
-      label: y.label,
-      active: true,
-      fee: format(y.fee),
-      afterReduction: format(afterReduction),
-      carryOver: format(carryOver),
-      currentApplied: format(currentApplied),
-      balance: balance
-    };
-  });
-
-  let html = `
-    <table class="next-clean-table">
-      <thead>
-        <tr>
-          <th class="col-head-blank"></th>
-          ${colsData.map(c => `<th><span class="year-pill">${c.label}</span></th>`).join("")}
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="row-title">年間学費</td>
-          ${colsData.map(c => `<td class="val-cell">${c.active ? c.fee : "ー"}</td>`).join("")}
-        </tr>
-        <tr>
-          <td class="row-title">減免後学費残額</td>
-          ${colsData.map(c => `<td class="val-cell">${c.active ? c.afterReduction : "ー"}</td>`).join("")}
-        </tr>
-        <tr>
-          <td class="row-title">前年度奨学金繰越額</td>
-          ${colsData.map(c => `<td class="val-cell">${c.active ? c.carryOver : "ー"}</td>`).join("")}
-        </tr>
-        <tr>
-          <td class="row-title">今年度奨学金充当額</td>
-          ${colsData.map(c => `<td class="val-cell">${c.active ? c.currentApplied : "ー"}</td>`).join("")}
-        </tr>
-        <tr class="summary-divider-row">
-          <td class="row-title">自己資金orお手元に残る</td>
-          ${colsData.map(c => {
-            if (!c.active) return `<td class="val-cell">ー</td>`;
-            if (c.balance >= 0) {
-              return `<td class="val-cell">
-                <div class="judge-tag green-text">お手元に残る奨学金</div>
-                <div class="judge-amount green-text" data-slot="bal_${c.id}"></div>
-              </td>`;
-            } else {
-              return `<td class="val-cell">
-                <div class="judge-tag red-text">自己資金</div>
-                <div class="judge-amount red-text" data-slot="bal_${c.id}"></div>
-              </td>`;
-            }
-          }).join("")}
-        </tr>
-      </tbody>
-    </table>
-  `;
-
-  nextYearsTable.innerHTML = html;
-
-  colsData.forEach(c => {
-    const slotEl = nextYearsTable.querySelector(`[data-slot="bal_${c.id}"]`);
-    if (c.active && slotEl) {
-      renderSlotText(slotEl, format(Math.abs(c.balance)));
-    } else {
-      delete prevSlotTexts[`bal_${c.id}`];
-    }
-  });
-}
-
-// リセット処理
-resetBtn.addEventListener("click", () => {
-  partialCheck1.checked = false;
-  partialInput1.disabled = true;
-  partialInput1.value = "￥0";
-
-  partialCheck2.checked = false;
-  partialInput2.disabled = true;
-  partialInput2.value = "￥0";
-
-  category.value = "";
-  commute.value = "home";
-  guarantee.value = "normal";
-  s3.value = "";
-  s4.value = "";
-  department.value = "creator";
-
-  createLoan1Select();
-  s2_select.value = "";
-  applyCategory();
-});
-
-// 印刷処理
-document.getElementById("printBtn").addEventListener("click", () => {
-  window.print();
-});
-
-// 初期実行
-applyCategory();
-</script>
-</body>
-</html>
+    const carryOver
