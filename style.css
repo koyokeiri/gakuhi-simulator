@@ -766,15 +766,15 @@ select {
   }
 
   .underline-target::after {
-    left: -58px;
+    left: -62px;
   }
 
   .tree-1 {
-    padding-left: 46px;
+    padding-left: 38px;
   }
 
   .tree-1::before {
-    left: 28px;
+    left: 24px;
   }
 
   .tree-2-body {
@@ -785,11 +785,10 @@ select {
     left: 14px;
   }
 
-  /* iOSで自動ズームしないように16px指定 */
   .p-row input[type="text"] {
-    width: 115px;
-    font-size: 16px;
-    padding: 4px 8px;
+    width: 132px;
+    font-size: 13px;
+    padding: 5px 6px;
   }
 
   .equation-outer-card {
