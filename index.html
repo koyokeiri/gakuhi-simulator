@@ -18,78 +18,128 @@
   <h2>学費分納シミュレーター</h2>
   <p class="caution">※&nbsp;&nbsp;あくまで現時点での試算です&nbsp;&nbsp;※</p>
 
-  <p class="annual">1年次学費総額(概算)：<span class="orange-text">¥1,940,000</span></p>
+  <p class="annual">1年次学費総額&nbsp;&nbsp;<span class="red-text">（概算）</span>：<span class="orange-text">¥1,940,000</span></p>
 
-  <!-- 第1回目学費 ＋ 右側オレンジカード -->
-  <div class="fee-top-row">
-    <div class="fee-top-left">
-      <div class="fee-title-row">
-        <span class="orange-sq">■</span>
-        <span class="orange-text">第1回目学費：¥1,340,000</span>
-      </div>
-
-      <div class="breakdown-grid-1">
-        <div class="bd-label">（内訳）</div>
-        <div class="bd-items">
-          <div>入学金：¥150,000</div>
-          <div>授業料・施設維持費：¥1,190,000</div>
+  <!-- 上部2カラム：左（学費内訳・ツリー入力） ＋ 右（縦引き算ボックス） -->
+  <div class="fee-main-split">
+    <!-- 左カラム -->
+    <div class="fee-left-col">
+      <!-- 第1回目学費 -->
+      <div class="fee-block-1">
+        <div class="fee-title-row">
+          <span class="orange-sq">■</span>
+          <span class="orange-text">第1回目学費：¥1,340,000</span>
         </div>
-      </div>
 
-      <div class="partial-form-rows">
-        <div class="p-row">
-          <div class="p-label-wrap">
-            <input type="checkbox" id="partialCheck">
-            <label for="partialCheck">うち一部入金額</label>
+        <div class="breakdown-grid-1">
+          <div class="bd-label">（内訳）</div>
+          <div class="bd-items">
+            <div>入学金：¥150,000</div>
+            <div class="underline-target">授業料・施設維持費：¥1,190,000</div>
           </div>
-          <span class="colon">：</span>
-          <input type="text" id="partialInput" value="￥0" disabled>
         </div>
 
-        <div class="p-row">
-          <div class="p-label-wrap deferred-label">
-            <span>延納額</span>
+        <!-- L字ツリー接続：第1回目 一部入金・延納 -->
+        <div class="tree-form-wrap tree-1">
+          <div class="p-row">
+            <div class="p-label-wrap">
+              <input type="checkbox" id="partialCheck1">
+              <label for="partialCheck1">うち一部入金額</label>
+            </div>
+            <span class="colon">：</span>
+            <input type="text" id="partialInput1" value="￥0" disabled>
           </div>
-          <span class="colon">：</span>
-          <input type="text" id="deferredAmount" value="￥1,190,000" readonly>
+
+          <div class="p-row">
+            <div class="p-label-wrap deferred-label">
+              <span>延納・分納額</span>
+            </div>
+            <span class="colon">：</span>
+            <input type="text" id="deferredAmount1" value="￥1,190,000" readonly>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第2回目学費 -->
+      <div class="fee-block-2">
+        <div class="fee-title-row underline-target-2">
+          <span class="orange-sq">■</span>
+          <span class="orange-text">第2回目学費：¥600,000</span>
+          <span class="red-text small-tag">（概算）</span>
+        </div>
+
+        <div class="tree-2-body">
+          <div class="bd-label-2">（内訳）</div>
+          <ul class="breakdown-vertical-list">
+            <li>▪ 教本・教材費：¥90,000〜¥200,000</li>
+            <li>▪ 健康管理費：¥22,000〜¥23,980</li>
+            <li>▪ キャリア教育振興費：¥65,800</li>
+            <li>▪ 海外研修積立金：¥100,000</li>
+            <li>▪ 総合演習費：¥280,000</li>
+          </ul>
+
+          <!-- L字ツリー接続：第2回目 一部入金・延納 -->
+          <div class="tree-form-wrap tree-2">
+            <div class="p-row">
+              <div class="p-label-wrap">
+                <input type="checkbox" id="partialCheck2">
+                <label for="partialCheck2">うち一部入金額</label>
+              </div>
+              <span class="colon">：</span>
+              <input type="text" id="partialInput2" value="￥0" disabled>
+            </div>
+
+            <div class="p-row">
+              <div class="p-label-wrap deferred-label">
+                <span>延納・分納額</span>
+              </div>
+              <span class="colon">：</span>
+              <input type="text" id="deferredAmount2" value="￥0" readonly>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="fee-top-right">
-      <div class="prep-box">
-        <div class="prep-box-header">入学前にご準備いただく自己資金額</div>
-        <div class="prep-box-body">
-          <p class="prep-sub orange-text">入学金・第2回目学費</p>
-          <p class="prep-price orange-text">約&nbsp;&nbsp;<span id="prepTotal" data-slot="prepTotal">¥750,000</span></p>
-          <p class="prep-note">
-            <span>※</span>
-            <span>授業料・施設維持費はご入学後の12月末までに分納していただくことが可能です</span>
-          </p>
+    <!-- 右カラム：縦引き算カード -->
+    <div class="fee-right-col">
+      <div class="equation-outer-card">
+        <!-- ボックス1：1年次学費総額 -->
+        <div class="eq-box eq-box-outline">
+          <div class="eq-box-head-outline">1年次学費総額&nbsp;<span class="red-text">（概算）</span></div>
+          <div class="eq-box-body">
+            <span class="eq-approx">約</span>
+            <span class="eq-val dark-text">¥1,940,000</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 第2回目学費（3列内訳） -->
-  <div class="fee-second-block">
-    <div class="fee-title-row">
-      <span class="orange-sq">■</span>
-      <span class="orange-text">第2回目学費：¥600,000</span>
-      <span class="red-text small-tag">（概算）</span>
-    </div>
-    <div class="bd-label-2">（内訳）</div>
-    <div class="breakdown-three-col">
-      <div>
-        <div>▪ 教本・教材費：¥90,000〜¥200,000</div>
-        <div>▪ キャリア教育振興費：¥65,800</div>
-      </div>
-      <div>
-        <div>▪ 健康管理費：¥22,000〜¥23,980</div>
-        <div>▪ 海外研修積立金：¥100,000</div>
-      </div>
-      <div class="col-bottom-align">
-        <div>▪ 総合演習費：¥280,000</div>
+        <!-- マイナス記号 -->
+        <div class="eq-symbol">
+          <span class="minus-bar"></span>
+        </div>
+
+        <!-- ボックス2：入学前にご準備いただく自己資金 -->
+        <div class="eq-box eq-box-solid">
+          <div class="eq-box-head-solid">入学前にご準備いただく自己資金</div>
+          <div class="eq-box-body">
+            <span class="eq-approx orange-text">約</span>
+            <span class="eq-val orange-text" id="prepTotal" data-slot="prepTotal">¥750,000</span>
+          </div>
+        </div>
+
+        <!-- イコール記号 -->
+        <div class="eq-symbol">
+          <span class="equal-bars"></span>
+        </div>
+
+        <!-- ボックス3：学費残額（延納・分納額） -->
+        <div class="eq-box eq-box-solid">
+          <div class="eq-box-head-solid">学費残額（延納・分納額）</div>
+          <div class="eq-box-body">
+            <span class="eq-approx orange-text">約</span>
+            <span class="eq-val orange-text" id="remainBeforeRed" data-slot="remainBeforeRed">¥1,190,000</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -216,13 +266,11 @@ function renderSlotText(el, newText, forceAnimate = false) {
     prevSlotTexts[key] = newText;
   }
 
-  // 初回表示または値が変わっていない場合はそのまま表示
   if (!forceAnimate && (oldText === undefined || oldText === newText)) {
     el.textContent = newText;
     return;
   }
 
-  // 文字を1文字ずつ分解して、数字部分だけスロットドラムを生成
   el.innerHTML = "";
   const chars = Array.from(newText);
   let digitIndex = 0;
@@ -336,10 +384,16 @@ const deptFees = {
 };
 
 // DOM取得
-const partialCheck   = document.getElementById("partialCheck");
-const partialInput   = document.getElementById("partialInput");
-const deferredAmount = document.getElementById("deferredAmount");
-const prepTotal      = document.getElementById("prepTotal");
+const partialCheck1   = document.getElementById("partialCheck1");
+const partialInput1   = document.getElementById("partialInput1");
+const deferredAmount1 = document.getElementById("deferredAmount1");
+
+const partialCheck2   = document.getElementById("partialCheck2");
+const partialInput2   = document.getElementById("partialInput2");
+const deferredAmount2 = document.getElementById("deferredAmount2");
+
+const prepTotal       = document.getElementById("prepTotal");
+const remainBeforeRed = document.getElementById("remainBeforeRed");
 
 const category   = document.getElementById("category");
 const reduction  = document.getElementById("reduction");
@@ -436,28 +490,50 @@ function applyCategory() {
   calculate();
 }
 
-// チェックボックス連動（うち一部入金額）
-partialCheck.addEventListener("change", () => {
-  if (partialCheck.checked) {
-    partialInput.disabled = false;
-    partialInput.focus();
+// チェックボックス1連動（第1回目学費 うち一部入金額）
+partialCheck1.addEventListener("change", () => {
+  if (partialCheck1.checked) {
+    partialInput1.disabled = false;
+    partialInput1.focus();
   } else {
-    partialInput.disabled = true;
-    partialInput.value = "￥0";
+    partialInput1.disabled = true;
+    partialInput1.value = "￥0";
   }
   calculate();
 });
 
-partialInput.addEventListener("input", (e) => {
+partialInput1.addEventListener("input", (e) => {
   let n = parse(e.target.value);
   if (n > 1190000) n = 1190000;
   e.target.value = n ? formatYenFull(n) : "";
   calculate();
 });
 
-partialInput.addEventListener("blur", (e) => {
-  const n = parse(e.target.value);
-  e.target.value = formatYenFull(n);
+partialInput1.addEventListener("blur", (e) => {
+  e.target.value = formatYenFull(parse(e.target.value));
+});
+
+// チェックボックス2連動（第2回目学費 うち一部入金額）
+partialCheck2.addEventListener("change", () => {
+  if (partialCheck2.checked) {
+    partialInput2.disabled = false;
+    partialInput2.focus();
+  } else {
+    partialInput2.disabled = true;
+    partialInput2.value = "￥0";
+  }
+  calculate();
+});
+
+partialInput2.addEventListener("input", (e) => {
+  let n = parse(e.target.value);
+  if (n > 600000) n = 600000;
+  e.target.value = n ? formatYenFull(n) : "";
+  calculate();
+});
+
+partialInput2.addEventListener("blur", (e) => {
+  e.target.value = formatYenFull(parse(e.target.value));
 });
 
 category.addEventListener("change", applyCategory);
@@ -470,20 +546,40 @@ commute.addEventListener("change", applyCategory);
 function calculate() {
   const key = category.value || "なし";
 
-  // 1. 第1回目学費・一部入金・延納額
+  // 1. 第1回目学費・一部入金・延納額（¥1,190,000 - うち一部入金額）
+  const totalYear1 = 1940000;
+  const entranceFee = 150000;
   const baseTuition1 = 1190000;
-  const partialVal = partialCheck.checked ? parse(partialInput.value) : 0;
-  const deferredVal = Math.max(0, baseTuition1 - partialVal);
+  const partialVal1 = partialCheck1.checked ? parse(partialInput1.value) : 0;
+  const deferredVal1 = Math.max(0, baseTuition1 - partialVal1);
+  deferredAmount1.value = formatYenFull(deferredVal1);
 
-  deferredAmount.value = formatYenFull(deferredVal);
-  renderSlotText(prepTotal, format(750000 + partialVal));
+  // 2. 第2回目学費・一部入金・延納額
+  // チェック時：手入力した「うち一部入金額」が入学前自己資金に加算され、¥600,000 - うち一部入金額 が延納・分納額になる
+  // 未チェック時：第2回目学費 ¥600,000 全額が入学前自己資金に含まれ、延納・分納額は ￥0
+  const baseTuition2 = 600000;
+  let paidBefore2 = baseTuition2;
+  let deferredVal2 = 0;
 
-  // 2. 1年次学費残額
+  if (partialCheck2.checked) {
+    paidBefore2 = parse(partialInput2.value);
+    deferredVal2 = Math.max(0, baseTuition2 - paidBefore2);
+  }
+  deferredAmount2.value = formatYenFull(deferredVal2);
+
+  // 3. 入学前にご準備いただく自己資金 と 学費残額（延納・分納額 ＝ 1年次学費総額 - 入学前にご準備いただく自己資金）
+  const prepAmount = entranceFee + partialVal1 + paidBefore2;
+  const totalDeferred = Math.max(0, totalYear1 - prepAmount);
+
+  renderSlotText(prepTotal, format(prepAmount));
+  renderSlotText(remainBeforeRed, format(totalDeferred));
+
+  // 4. 減免後学費残額
   const reductionVal = parse(reduction.value);
   const isReductionTarget = reductionVal > 0;
-  const firstYearRemain = Math.max(0, deferredVal - reductionVal);
+  const firstYearRemain = Math.max(0, totalDeferred - reductionVal);
 
-  // 3. 奨学金取得（月額）
+  // 5. 奨学金取得（月額）
   const grant = parse(s1.value);
   const loan1Raw = (category.value === "なし") ? (Number(s2_select.value) || 0) : parse(s2_auto.value);
   const loan2Raw = Number(s3.value) || 0;
@@ -504,7 +600,7 @@ function calculate() {
   renderSlotText(sumTotal9, format(total9));
   renderSlotText(sumYearly, format(yearly));
 
-  // 4. 1年次 充当・自己資金・手元残り
+  // 6. 1年次 充当・自己資金・手元残り
   const applied = Math.min(total9, firstYearRemain);
   const selfPay12 = Math.max(0, firstYearRemain - applied);
   const selfPayMonthly = selfPay12 / 9;
@@ -513,7 +609,7 @@ function calculate() {
   const reductionRemainBlock = isReductionTarget
     ? `<div class="y1-item">
          <div class="y1-label">減免後学費残額（対象者のみ）</div>
-         <div class="y1-val orange-text" data-slot="y1Remain"></div>
+         <div class="y1-val" data-slot="y1Remain"></div>
        </div>`
     : `<div class="y1-item muted">
          <div class="y1-label">減免後学費残額（対象者のみ）</div>
@@ -527,15 +623,15 @@ function calculate() {
         <div class="y1-badge">1年次</div>
 
         <div class="y1-item">
-          <div class="y1-label">学費総額（概算）</div>
-          <div class="y1-val">${format(1940000)}</div>
+          <div class="y1-label">学費残額（延納・分納額）</div>
+          <div class="y1-val" data-slot="y1BeforeRed"></div>
         </div>
 
         ${reductionRemainBlock}
 
         <div class="y1-item">
           <div class="y1-label">学費残額への奨学金充当額</div>
-          <div class="y1-val orange-text" data-slot="y1Applied"></div>
+          <div class="y1-val" data-slot="y1Applied"></div>
         </div>
       </div>
 
@@ -561,6 +657,7 @@ function calculate() {
   `;
 
   // 1年次結果の各数値をスロット描画
+  renderSlotText(result.querySelector('[data-slot="y1BeforeRed"]'), format(totalDeferred));
   if (isReductionTarget) {
     renderSlotText(result.querySelector('[data-slot="y1Remain"]'), format(firstYearRemain));
   } else {
@@ -571,7 +668,7 @@ function calculate() {
   renderSlotText(result.querySelector('[data-slot="y1SelfPayMonthly"]'), format(selfPayMonthly));
   renderSlotText(result.querySelector('[data-slot="y1RemainScholarship"]'), format(remain1));
 
-  // 5. 次年度以降（2〜4年次）計算
+  // 7. 次年度以降（2〜4年次）計算
   renderNextYears(key, monthly, remain1);
 }
 
@@ -660,7 +757,6 @@ function renderNextYears(categoryKey, monthlyScholarship, firstYearRemain) {
 
   nextYearsTable.innerHTML = html;
 
-  // 2〜4年次の過不足金額もスロット描画
   colsData.forEach(c => {
     const slotEl = nextYearsTable.querySelector(`[data-slot="bal_${c.id}"]`);
     if (c.active && slotEl) {
@@ -673,9 +769,13 @@ function renderNextYears(categoryKey, monthlyScholarship, firstYearRemain) {
 
 // リセット処理
 resetBtn.addEventListener("click", () => {
-  partialCheck.checked = false;
-  partialInput.disabled = true;
-  partialInput.value = "￥0";
+  partialCheck1.checked = false;
+  partialInput1.disabled = true;
+  partialInput1.value = "￥0";
+
+  partialCheck2.checked = false;
+  partialInput2.disabled = true;
+  partialInput2.value = "￥0";
 
   category.value = "";
   commute.value = "home";
