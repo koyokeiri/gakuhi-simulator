@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学費分納シミュレーター</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -47,7 +47,7 @@
               <label for="partialCheck1">うち一部入金額</label>
             </div>
             <span class="colon">：</span>
-            <input type="text" id="partialInput1" inputmode="numeric" pattern="[0-9]*" value="￥0" disabled>
+            <input type="text" id="partialInput1" inputmode="numeric" value="￥0" disabled>
           </div>
 
           <div class="p-row">
@@ -86,7 +86,7 @@
                 <label for="partialCheck2">うち一部入金額</label>
               </div>
               <span class="colon">：</span>
-              <input type="text" id="partialInput2" inputmode="numeric" pattern="[0-9]*" value="￥0" disabled>
+              <input type="text" id="partialInput2" inputmode="numeric" value="￥0" disabled>
             </div>
 
             <div class="p-row">
@@ -421,16 +421,16 @@ function formatYenFull(n) {
   return "￥" + Math.round(n).toLocaleString();
 }
 function parse(v) {
-  // 全角数字も半角数字に変換してから数値化
   const half = String(v).replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
   return Number(half.replace(/[^0-9]/g, "")) || 0;
 }
 
-// スマホ・iPadでの数値入力を快適にする共通セットアップ
+// 数値入力セットアップ
 function setupNumericInput(checkbox, inputEl, maxAmount) {
   checkbox.addEventListener("change", () => {
     if (checkbox.checked) {
       inputEl.disabled = false;
+      inputEl.removeAttribute("disabled");
       const currentVal = parse(inputEl.value);
       inputEl.value = currentVal > 0 ? String(currentVal) : "";
       inputEl.focus();
@@ -441,14 +441,12 @@ function setupNumericInput(checkbox, inputEl, maxAmount) {
     calculate();
   });
 
-  // フォーカス時は純粋な数字のみにして打ちやすくする
   inputEl.addEventListener("focus", () => {
     if (inputEl.disabled) return;
     const n = parse(inputEl.value);
     inputEl.value = n > 0 ? String(n) : "";
   });
 
-  // 入力中は全角数字を半角数字にしつつ、カンマや￥を挟まない（カーソル飛び防止）
   inputEl.addEventListener("input", () => {
     const rawDigits = inputEl.value
       .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
@@ -463,14 +461,11 @@ function setupNumericInput(checkbox, inputEl, maxAmount) {
     let n = Number(rawDigits);
     if (n > maxAmount) {
       n = maxAmount;
-      inputEl.value = String(n);
-    } else if (inputEl.value !== rawDigits) {
-      inputEl.value = rawDigits;
     }
+    inputEl.value = String(n);
     calculate();
   });
 
-  // 入力完了（フォーカスが外れた時）に ￥〇〇,〇〇〇 形式に整形
   inputEl.addEventListener("blur", () => {
     if (inputEl.disabled) return;
     const n = Math.min(maxAmount, parse(inputEl.value));
@@ -701,4 +696,111 @@ function renderNextYears(categoryKey, monthlyScholarship, firstYearRemain) {
     }
 
     const afterReduction = Math.max(0, y.fee - red2ndPlus);
-    const carryOver
+    const carryOver = prevCarryOver;
+    const currentApplied = scholarship9Months;
+    const balance = (carryOver + currentApplied) - afterReduction;
+
+    prevCarryOver = Math.max(0, balance);
+
+    return {
+      id: y.id,
+      label: y.label,
+      active: true,
+      fee: format(y.fee),
+      afterReduction: format(afterReduction),
+      carryOver: format(carryOver),
+      currentApplied: format(currentApplied),
+      balance: balance
+    };
+  });
+
+  let html = `
+    <table class="next-clean-table">
+      <thead>
+        <tr>
+          <th class="col-head-blank"></th>
+          ${colsData.map(c => `<th><span class="year-pill">${c.label}</span></th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-title">年間学費</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.fee : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">減免後学費残額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.afterReduction : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">前年度奨学金繰越額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.carryOver : "ー"}</td>`).join("")}
+        </tr>
+        <tr>
+          <td class="row-title">今年度奨学金充当額</td>
+          ${colsData.map(c => `<td class="val-cell">${c.active ? c.currentApplied : "ー"}</td>`).join("")}
+        </tr>
+        <tr class="summary-divider-row">
+          <td class="row-title">自己資金orお手元に残る</td>
+          ${colsData.map(c => {
+            if (!c.active) return `<td class="val-cell">ー</td>`;
+            if (c.balance >= 0) {
+              return `<td class="val-cell">
+                <div class="judge-tag green-text">お手元に残る奨学金</div>
+                <div class="judge-amount green-text" data-slot="bal_${c.id}"></div>
+              </td>`;
+            } else {
+              return `<td class="val-cell">
+                <div class="judge-tag red-text">自己資金</div>
+                <div class="judge-amount red-text" data-slot="bal_${c.id}"></div>
+              </td>`;
+            }
+          }).join("")}
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  nextYearsTable.innerHTML = html;
+
+  colsData.forEach(c => {
+    const slotEl = nextYearsTable.querySelector(`[data-slot="bal_${c.id}"]`);
+    if (c.active && slotEl) {
+      renderSlotText(slotEl, format(Math.abs(c.balance)));
+    } else {
+      delete prevSlotTexts[`bal_${c.id}`];
+    }
+  });
+}
+
+// リセット処理
+resetBtn.addEventListener("click", () => {
+  partialCheck1.checked = false;
+  partialInput1.disabled = true;
+  partialInput1.value = "￥0";
+
+  partialCheck2.checked = false;
+  partialInput2.disabled = true;
+  partialInput2.value = "￥0";
+
+  category.value = "";
+  commute.value = "home";
+  guarantee.value = "normal";
+  s3.value = "";
+  s4.value = "";
+  department.value = "creator";
+
+  createLoan1Select();
+  s2_select.value = "";
+  applyCategory();
+});
+
+// 印刷処理
+document.getElementById("printBtn").addEventListener("click", () => {
+  window.print();
+});
+
+// 初期実行
+applyCategory();
+</script>
+</body>
+</html>
