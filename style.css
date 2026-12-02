@@ -112,7 +112,6 @@ h2 {
   flex: 1;
 }
 
-/* L字線の縦線（left: 44px）と左端が必ず繋がる下線 */
 .underline-target {
   position: relative;
   display: inline-block;
@@ -122,7 +121,7 @@ h2 {
 .underline-target::after {
   content: "";
   position: absolute;
-  left: -64px; /* L字の縦線（-40px付近）より約24px左へ突き抜けさせる */
+  left: -64px;
   right: -6px;
   bottom: 0;
   height: 1.5px;
@@ -168,7 +167,6 @@ h2 {
   padding-left: 34px;
 }
 
-/* 第2回目タイトル下線から下部フォームまで伸びるL字線 */
 .tree-2-body::before {
   content: "";
   position: absolute;
@@ -186,11 +184,15 @@ h2 {
 }
 
 .breakdown-vertical-list {
-  list-style: none;
+  list-style: none !important;
   margin: 0;
   padding: 0 0 0 8px;
   font-size: 12px;
   line-height: 1.95;
+}
+
+.breakdown-vertical-list li {
+  list-style: none !important;
 }
 
 .tree-2 {
@@ -221,8 +223,8 @@ h2 {
 }
 
 .p-label-wrap input[type="checkbox"] {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   margin: 0;
   accent-color: #777777;
   cursor: pointer;
@@ -244,7 +246,7 @@ h2 {
   margin: 0;
   border: 1px solid #D0D0D0;
   border-radius: 2px;
-  font-size: 12px;
+  font-size: 13px;
   background: #ffffff;
 }
 
@@ -728,7 +730,7 @@ select {
 /* スマホ対応（600px以下） */
 @media (max-width: 600px) {
   .container {
-    padding: 18px 14px 70px 14px;
+    padding: 18px 14px 80px 14px;
   }
 
   h2 {
@@ -755,32 +757,48 @@ select {
   .y1-right,
   .inline-group div {
     width: 100%;
-    padding-left: 0;
+  }
+
+  /* スマホ時もL字線・下線の位置関係を維持 */
+  .breakdown-grid-1 {
+    padding-left: 16px;
+    gap: 8px;
   }
 
   .underline-target::after {
-    left: -80px; /* スマホ時もL字の縦線より約24px左へ突き抜けさせる */
+    left: -58px;
   }
 
   .tree-1 {
-    padding-left: 44px;
+    padding-left: 46px;
   }
 
   .tree-1::before {
     left: 28px;
   }
 
+  .tree-2-body {
+    padding-left: 28px;
+  }
+
+  .tree-2-body::before {
+    left: 14px;
+  }
+
+  /* iOSで自動ズームしないように16px指定 */
   .p-row input[type="text"] {
-    width: 105px;
+    width: 115px;
+    font-size: 16px;
+    padding: 4px 8px;
   }
 
   .equation-outer-card {
-    margin-top: 14px;
-    padding: 16px 14px;
+    margin-top: 18px;
+    padding: 18px 14px;
   }
 
   .eq-box {
-    max-width: 260px;
+    max-width: 270px;
   }
 
   .scholarship-split {
@@ -808,6 +826,10 @@ select {
 
   .calc-inner-cream {
     padding: 14px 10px 16px 10px;
+  }
+
+  .y1-left {
+    padding-left: 4px;
   }
 
   .dept-select-row {
