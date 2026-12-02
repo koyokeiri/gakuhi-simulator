@@ -144,7 +144,7 @@ h2 {
   left: 44px;
   top: -8px;
   width: 12px;
-  height: 24px;
+  height: 22px;
   border-left: 1.5px solid #999999;
   border-bottom: 1.5px solid #999999;
 }
@@ -167,13 +167,14 @@ h2 {
   padding-left: 34px;
 }
 
+/* 第2回目タイトル下線から1行目「うち一部入金額」チェックボックス中央へ繋がるL字線 */
 .tree-2-body::before {
   content: "";
   position: absolute;
   left: 20px;
   top: -6px;
-  width: 12px;
-  height: calc(100% - 42px);
+  width: 13px;
+  height: calc(100% - 49px);
   border-left: 1.5px solid #999999;
   border-bottom: 1.5px solid #999999;
 }
@@ -241,7 +242,7 @@ h2 {
 }
 
 .p-row input[type="text"] {
-  width: 112px;
+  width: 118px;
   padding: 5px 8px;
   margin: 0;
   border: 1px solid #D0D0D0;
@@ -618,6 +619,7 @@ select {
 .val-cell {
   font-size: 14px;
   color: #494949;
+  white-space: nowrap;
 }
 
 .summary-divider-row td {
@@ -633,6 +635,7 @@ select {
 
 .judge-amount {
   font-size: 14px;
+  white-space: nowrap;
 }
 
 /* スロットアニメーション用スタイル */
@@ -730,7 +733,7 @@ select {
 /* スマホ対応（600px以下） */
 @media (max-width: 600px) {
   .container {
-    padding: 18px 14px 80px 14px;
+    padding: 18px 12px 80px 12px;
   }
 
   h2 {
@@ -775,6 +778,7 @@ select {
 
   .tree-1::before {
     left: 24px;
+    height: 22px;
   }
 
   .tree-2-body {
@@ -783,12 +787,23 @@ select {
 
   .tree-2-body::before {
     left: 14px;
+    width: 12px;
+    height: calc(100% - 49px);
+  }
+
+  /* スマホ時に入力欄の7桁（￥1,190,000）が最後まで見切れず収まる幅・サイズ */
+  .p-label-wrap {
+    width: 104px;
+  }
+
+  .colon {
+    margin: 0 4px;
   }
 
   .p-row input[type="text"] {
-    width: 132px;
-    font-size: 13px;
-    padding: 5px 6px;
+    width: 128px;
+    font-size: 12px;
+    padding: 5px 5px;
   }
 
   .equation-outer-card {
@@ -824,7 +839,7 @@ select {
   }
 
   .calc-inner-cream {
-    padding: 14px 10px 16px 10px;
+    padding: 14px 8px 16px 8px;
   }
 
   .y1-left {
@@ -844,20 +859,21 @@ select {
   }
 
   .next-white-card {
-    padding: 12px 6px 14px 6px;
+    padding: 12px 4px 14px 4px;
   }
 
+  /* スマホ版 2〜4年次テーブル：金額が必ず1行に収まる幅配分 */
   .next-clean-table {
     table-layout: fixed;
     width: 100%;
   }
 
   .col-head-blank {
-    width: 35%;
+    width: 28%;
   }
 
   .next-clean-table th {
-    padding: 4px 2px 10px 2px;
+    padding: 4px 1px 10px 1px;
   }
 
   .year-pill {
@@ -866,27 +882,28 @@ select {
   }
 
   .next-clean-table td {
-    padding: 8px 2px;
-    word-break: keep-all;
+    padding: 8px 1px;
   }
 
   .next-clean-table td.row-title {
-    padding-left: 4px;
-    font-size: 10px;
-    line-height: 1.35;
+    padding-left: 3px;
+    font-size: 9px;
+    line-height: 1.3;
     word-break: normal;
   }
 
   .val-cell {
-    font-size: 11px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 
   .judge-tag {
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .judge-amount {
-    font-size: 11px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 
   #printBtn {
