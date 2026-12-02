@@ -39,6 +39,10 @@ body {
   color: #0B7A3E !important;
 }
 
+.dark-text {
+  color: #333333 !important;
+}
+
 /* タイトル */
 h2 {
   text-align: center;
@@ -58,23 +62,23 @@ h2 {
 .annual {
   color: #333333;
   font-size: 18px;
-  margin: 0 0 12px 0;
+  margin: 0 0 14px 0;
 }
 
-/* 第1回目学費 ＋ 右側オレンジカード */
-.fee-top-row {
+/* 上部2カラム（左：学費内訳・ツリー ／ 右：縦引き算カード） */
+.fee-main-split {
   display: flex;
   gap: 20px;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
-.fee-top-left {
+.fee-left-col {
   flex: 1.15;
 }
 
-.fee-top-right {
+.fee-right-col {
   flex: 0.85;
-  margin-top: -12px;
+  display: flex;
 }
 
 .fee-title-row {
@@ -94,6 +98,7 @@ h2 {
   font-size: 12px;
 }
 
+/* 第1回目学費内訳と下線 */
 .breakdown-grid-1 {
   display: flex;
   gap: 14px;
@@ -107,12 +112,93 @@ h2 {
   flex: 1;
 }
 
-/* うち一部入金額・延納額の横並びフォーム */
-.partial-form-rows {
-  margin-top: 8px;
-  padding-left: 22px;
+/* L字線の縦線（left: 44px）と左端が必ず繋がる下線 */
+.underline-target {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
 }
 
+.underline-target::after {
+  content: "";
+  position: absolute;
+  left: -64px; /* L字の縦線（-40px付近）より約24px左へ突き抜けさせる */
+  right: -6px;
+  bottom: 0;
+  height: 1.5px;
+  background-color: #999999;
+}
+
+/* L字ツリー線（第1回目） */
+.tree-form-wrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.tree-1 {
+  padding-left: 62px;
+}
+
+.tree-1::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: -8px;
+  width: 12px;
+  height: 24px;
+  border-left: 1.5px solid #999999;
+  border-bottom: 1.5px solid #999999;
+}
+
+/* 第2回目学費ブロックと縦線ツリー */
+.fee-block-2 {
+  margin-top: 22px;
+}
+
+.underline-target-2 {
+  display: inline-flex;
+  border-bottom: 1.5px solid #999999;
+  padding-bottom: 4px;
+  padding-right: 12px;
+  margin-bottom: 6px;
+}
+
+.tree-2-body {
+  position: relative;
+  padding-left: 34px;
+}
+
+/* 第2回目タイトル下線から下部フォームまで伸びるL字線 */
+.tree-2-body::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: -6px;
+  width: 12px;
+  height: calc(100% - 42px);
+  border-left: 1.5px solid #999999;
+  border-bottom: 1.5px solid #999999;
+}
+
+.bd-label-2 {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.breakdown-vertical-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 8px;
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+.tree-2 {
+  padding-left: 4px;
+  margin-top: 8px;
+}
+
+/* うち一部入金額・延納・分納額フォーム行 */
 .p-row {
   display: flex;
   align-items: center;
@@ -121,10 +207,11 @@ h2 {
 }
 
 .p-label-wrap {
-  width: 112px;
+  width: 108px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 .p-label-wrap label {
@@ -134,8 +221,8 @@ h2 {
 }
 
 .p-label-wrap input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   margin: 0;
   accent-color: #777777;
   cursor: pointer;
@@ -143,17 +230,17 @@ h2 {
 
 .deferred-label {
   justify-content: flex-end;
-  padding-right: 4px;
+  padding-right: 2px;
 }
 
 .colon {
-  margin: 0 8px;
+  margin: 0 6px;
   color: #494949;
 }
 
 .p-row input[type="text"] {
-  width: 130px;
-  padding: 6px 8px;
+  width: 112px;
+  padding: 5px 8px;
   margin: 0;
   border: 1px solid #D0D0D0;
   border-radius: 2px;
@@ -167,71 +254,81 @@ h2 {
   color: #494949;
 }
 
-/* 右側オレンジカード（入学前にご準備いただく自己資金額） */
-.prep-box {
-  border-radius: 8px;
-  overflow: hidden;
+/* 右カラム：縦引き算カード */
+.equation-outer-card {
+  width: 100%;
   background-color: #FEF5EC;
+  border: 1.5px solid #F17B05;
+  border-radius: 12px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.prep-box-header {
-  background-color: #F17B05;
+.eq-box {
+  width: 100%;
+  max-width: 220px;
+  background-color: #ffffff;
+  border: 1.5px solid #F17B05;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.eq-box-head-outline {
+  font-size: 12px;
+  color: #333333;
+  padding: 6px 6px;
+  border-bottom: 2px solid #F17B05;
+  background-color: #ffffff;
+}
+
+.eq-box-head-solid {
+  font-size: 12px;
   color: #ffffff;
-  text-align: center;
-  font-size: 14px;
-  padding: 9px 6px;
+  padding: 6px 6px;
+  background-color: #F17B05;
 }
 
-.prep-box-body {
-  padding: 14px 14px 12px 14px;
-  text-align: center;
+.eq-box-body {
+  padding: 12px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
 }
 
-.prep-sub {
-  margin: 0 0 4px 0;
+.eq-approx {
   font-size: 13px;
 }
 
-.prep-price {
-  margin: 0 0 10px 0;
-  font-size: 22px;
+.eq-val {
+  font-size: 20px;
 }
 
-.prep-note {
+/* マイナス・イコール記号 */
+.eq-symbol {
+  height: 30px;
   display: flex;
-  align-items: flex-start;
-  gap: 4px;
-  text-align: left;
-  font-size: 10px;
-  color: #494949;
-  line-height: 1.45;
-  margin: 0;
+  align-items: center;
+  justify-content: center;
 }
 
-/* 第2回目学費ブロック */
-.fee-second-block {
-  margin-top: 22px;
+.minus-bar {
+  display: block;
+  width: 26px;
+  height: 3.5px;
+  background-color: #F17B05;
 }
 
-.bd-label-2 {
-  padding-left: 22px;
-  font-size: 12px;
-  margin-bottom: 4px;
-}
-
-.breakdown-three-col {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding-left: 30px;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.col-bottom-align {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+.equal-bars {
+  display: block;
+  width: 26px;
+  height: 11px;
+  border-top: 3.5px solid #F17B05;
+  border-bottom: 3.5px solid #F17B05;
 }
 
 /* 奨学金入力エリア */
@@ -479,7 +576,7 @@ select {
   margin-top: 0;
 }
 
-/* 次年度テーブル（枠線なし・行区切り線のみ） */
+/* 次年度テーブル */
 .next-clean-table {
   width: 100%;
   border-collapse: collapse;
@@ -642,9 +739,7 @@ select {
     font-size: 16px;
   }
 
-  /* 縦並びにした際の子要素を左揃え・全幅に統一 */
-  .fee-top-row,
-  .breakdown-three-col,
+  .fee-main-split,
   .scholarship-split,
   .y1-section,
   .inline-group {
@@ -652,8 +747,8 @@ select {
     align-items: stretch;
   }
 
-  .fee-top-left,
-  .fee-top-right,
+  .fee-left-col,
+  .fee-right-col,
   .scholarship-left,
   .scholarship-right,
   .y1-left,
@@ -663,16 +758,31 @@ select {
     padding-left: 0;
   }
 
-  .fee-top-right {
+  .underline-target::after {
+    left: -80px; /* スマホ時もL字の縦線より約24px左へ突き抜けさせる */
+  }
+
+  .tree-1 {
+    padding-left: 44px;
+  }
+
+  .tree-1::before {
+    left: 28px;
+  }
+
+  .p-row input[type="text"] {
+    width: 105px;
+  }
+
+  .equation-outer-card {
     margin-top: 14px;
+    padding: 16px 14px;
   }
 
-  .breakdown-three-col {
-    padding-left: 22px;
-    gap: 2px;
+  .eq-box {
+    max-width: 260px;
   }
 
-  /* 奨学金入力と集計ボックスの間隔調整 */
   .scholarship-split {
     gap: 18px;
   }
@@ -691,7 +801,6 @@ select {
     gap: 8px;
   }
 
-  /* 計算結果枠のスマホ余白調整 */
   .calc-outer-frame {
     padding: 0 8px 8px 8px;
     border-radius: 10px;
@@ -701,7 +810,6 @@ select {
     padding: 14px 10px 16px 10px;
   }
 
-  /* 学科選択プルダウンを1行に収める */
   .dept-select-row {
     gap: 6px;
   }
@@ -714,7 +822,6 @@ select {
     padding: 6px 8px;
   }
 
-  /* 次年度テーブルの縦書き折り返し防止 */
   .next-white-card {
     padding: 12px 6px 14px 6px;
   }
@@ -761,7 +868,6 @@ select {
     font-size: 11px;
   }
 
-  /* 印刷ボタンをコンパクトに */
   #printBtn {
     right: 12px;
     bottom: 12px;
@@ -806,7 +912,7 @@ select {
     padding: 10px 16px;
   }
 
-  .fee-top-row,
+  .fee-main-split,
   .scholarship-split,
   .calc-outer-frame {
     page-break-inside: avoid;
